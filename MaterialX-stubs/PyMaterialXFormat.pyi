@@ -267,7 +267,7 @@ class XmlWriteOptions:
         """__init__(self: MaterialX.PyMaterialXFormat.XmlWriteOptions) -> None"""
 
 def flattenFilenames(doc: MaterialX.PyMaterialXCore.Document, searchPath: FileSearchPath = ..., customResolver: MaterialX.PyMaterialXCore.StringResolver = ...) -> None:
-    """flattenFilenames(doc: MaterialX.PyMaterialXCore.Document, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x0000019F0059DC70>, customResolver: MaterialX.PyMaterialXCore.StringResolver = None) -> None
+    """flattenFilenames(doc: MaterialX.PyMaterialXCore.Document, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x000001CFFFC12630>, customResolver: MaterialX.PyMaterialXCore.StringResolver = None) -> None
 
     Flatten all filenames in the given document, applying string resolvers at the scope of each element and removing all fileprefix attributes.
 
@@ -302,7 +302,7 @@ def loadLibraries(libraryFolders: collections.abc.Sequence[FilePath], searchPath
     Load all MaterialX files within the given library folders into a document, using the given search path to locate the folders on the file system.
     """
 def loadLibrary(file: FilePath, doc: MaterialX.PyMaterialXCore.Document, searchPath: FileSearchPath = ..., readOptions: XmlReadOptions = ...) -> None:
-    """loadLibrary(file: MaterialX.PyMaterialXFormat.FilePath, doc: MaterialX.PyMaterialXCore.Document, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x0000019F0059DF30>, readOptions: MaterialX.PyMaterialXFormat.XmlReadOptions = None) -> None
+    """loadLibrary(file: MaterialX.PyMaterialXFormat.FilePath, doc: MaterialX.PyMaterialXCore.Document, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x000001CF82C9F0B0>, readOptions: MaterialX.PyMaterialXFormat.XmlReadOptions = None) -> None
 
     Load a given MaterialX library into a document.
     """
@@ -314,7 +314,7 @@ def readFile(arg0: FilePath) -> str:
     Read the given file and return a string containing its contents; if the read is not successful, then the empty string is returned.
     """
 def readFromXmlFileBase(doc: MaterialX.PyMaterialXCore.Document, filename: FilePath, searchPath: FileSearchPath = ..., readOptions: XmlReadOptions = ...) -> None:
-    """readFromXmlFileBase(doc: MaterialX.PyMaterialXCore.Document, filename: MaterialX.PyMaterialXFormat.FilePath, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x0000019F7F7DD030>, readOptions: MaterialX.PyMaterialXFormat.XmlReadOptions = None) -> None
+    """readFromXmlFileBase(doc: MaterialX.PyMaterialXCore.Document, filename: MaterialX.PyMaterialXFormat.FilePath, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x000001CF82040630>, readOptions: MaterialX.PyMaterialXFormat.XmlReadOptions = None) -> None
 
     Read a Document as XML from the given filename.
 
@@ -325,7 +325,7 @@ def readFromXmlFileBase(doc: MaterialX.PyMaterialXCore.Document, filename: FileP
         readOptions: An optional pointer to an XmlReadOptions object. If provided, then the given options will affect the behavior of the read function. Defaults to a null pointer.
     """
 def readFromXmlString(doc: MaterialX.PyMaterialXCore.Document, str: str, searchPath: FileSearchPath = ..., readOptions: XmlReadOptions = ...) -> None:
-    """readFromXmlString(doc: MaterialX.PyMaterialXCore.Document, str: str, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x0000019F0059E6F0>, readOptions: MaterialX.PyMaterialXFormat.XmlReadOptions = None) -> None
+    """readFromXmlString(doc: MaterialX.PyMaterialXCore.Document, str: str, searchPath: MaterialX.PyMaterialXFormat.FileSearchPath = <MaterialX.PyMaterialXFormat.FileSearchPath object at 0x000001CF82992D70>, readOptions: MaterialX.PyMaterialXFormat.XmlReadOptions = None) -> None
 
     Read a Document as XML from the given string.
 
