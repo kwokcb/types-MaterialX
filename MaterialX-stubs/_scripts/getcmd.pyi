@@ -1,0 +1,9 @@
+import ast
+from _typeshed import Incomplete
+
+class ArgparseInspector(ast.NodeVisitor):
+    arguments: Incomplete
+    def __init__(self) -> None: ...
+    def visit_Call(self, node) -> None: ...
+
+def extract_args_from_file(filename: str): ...

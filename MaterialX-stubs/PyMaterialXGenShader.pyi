@@ -121,6 +121,8 @@ class GenContext:
 
 class GenOptions:
     addUpstreamDependencies: bool
+    distributeLayerOverBsdfMix: bool
+    elideConstantNodes: bool
     emitColorTransforms: bool
     fileTextureVerticalFlip: bool
     hwAmbientOcclusion: bool
@@ -135,6 +137,7 @@ class GenOptions:
     hwWriteDepthMoments: bool
     hwWriteEnvPrefilter: bool
     libraryPrefix: MaterialX.PyMaterialXFormat.FilePath
+    premultipliedBsdfAdd: bool
     shaderInterfaceType: ShaderInterfaceType
     targetColorSpaceOverride: str
     targetDistanceUnit: str

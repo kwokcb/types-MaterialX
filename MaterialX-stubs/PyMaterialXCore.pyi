@@ -2263,7 +2263,7 @@ class InterfaceElement(TypedElement):
 
         Set the output to which the given input is connected, creating a child input if needed.
 
-        If the node argument is null, then any existing output connection on the input will be cleared.
+        If the output argument is null, then any existing output connection on the input will be cleared.
         """
     def setDefaultVersion(self, arg0: bool) -> None:
         """setDefaultVersion(self: MaterialX.PyMaterialXCore.InterfaceElement, arg0: bool) -> None

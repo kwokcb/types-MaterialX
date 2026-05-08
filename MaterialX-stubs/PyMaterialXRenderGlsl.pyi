@@ -80,7 +80,7 @@ class GlslProgram:
     def bindPartition(self, arg0: MaterialX.PyMaterialXRender.MeshPartition) -> None:
         """bindPartition(self: MaterialX.PyMaterialXRenderGlsl.GlslProgram, arg0: MaterialX.PyMaterialXRender.MeshPartition) -> None
 
-        Bind input geometry partition (indexing)
+        Bind input geometry partition (indexing).
         """
     def bindTextures(self, arg0: MaterialX.PyMaterialXRender.ImageHandler) -> None:
         """bindTextures(self: MaterialX.PyMaterialXRenderGlsl.GlslProgram, arg0: MaterialX.PyMaterialXRender.ImageHandler) -> None
