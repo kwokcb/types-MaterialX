@@ -6,6 +6,9 @@ OSL_OUTPUTS: str
 OSL_UNIFORMS: str
 
 class OslShaderGenerator(MaterialX.PyMaterialXGenShader.ShaderGenerator):
+    """Base class for OSL (Open Shading Language) shader generators.
+
+    A generator for a specific OSL target should be derived from this class."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod

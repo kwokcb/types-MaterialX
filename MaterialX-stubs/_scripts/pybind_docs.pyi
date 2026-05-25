@@ -7,9 +7,9 @@ PYBIND_DIR: Incomplete
 class DocExtractor:
     """Extracts documentation from Doxygen XML files and builds a lookup table."""
     xml_dir: Incomplete
-    class_docs: Incomplete
-    func_docs: Incomplete
-    func_lookup: Incomplete
+    class_docs: dict[str, str]
+    func_docs: dict[str, dict]
+    func_lookup: dict[str, dict]
     def __init__(self, xml_dir: Path) -> None: ...
     def extract(self) -> None: ...
 

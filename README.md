@@ -18,15 +18,15 @@ This package follows [PEP 561](https://peps.python.org/pep-0561/) for distributi
 
 ### Standard Installation
 
-For MaterialX versions available on PyPI (1.39.4 and earlier):
+For MaterialX versions available on PyPI (1.39.5 and earlier):
 
 ```bash
 pip install .
 ```
 
-### Installation with Local MaterialX (1.39.5+)
+### Installation with Local MaterialX (1.39.6+)
 
-If you have a locally built MaterialX version (e.g., 1.39.5) that's not yet on PyPI:
+If you have a locally built MaterialX version (e.g., 1.39.6) that's not yet on PyPI:
 
 ```bash
 # First, ensure your local MaterialX is installed
@@ -50,6 +50,8 @@ pip install .
 
 ## Included Modules
 
+The following have been built using the `PyPi` 1.39.5 MaterialX Package
+
 - PyMaterialXCore
 - PyMaterialXFormat
 - PyMaterialXGenShader 
@@ -57,6 +59,7 @@ pip install .
    - PyMaterialXGenOsl 
    - PyMaterialXGenMsl
    - PyMaterialXGenMdl
+   - PyMaterialXGenSlang
 - PyMaterialXRender 
    - PyMaterialXRenderGlsl 
    - PyMaterialXRenderOsl 
@@ -82,7 +85,7 @@ This will remove all build artifacts including generated stubs:
 cleanup.sh  # Clean build and stubs
 ```
 
-### Build distrubtion
+### Build distribution
 
 ```bash
 ./build_dist.sh
@@ -92,4 +95,65 @@ If `build` and / or `twine` are not found, install using
 
 ```bash
 pip install ".[dev]"
+```
+
+### Test
+
+A small test for stub installation and discovery is included in the `test_stub_discovery.py` script. Discovery uses the `mypy` package. 
+
+The results will look something like this:
+
+```bash
+
+======================================================================
+MaterialX Type Stub Discovery Test
+======================================================================
+
+1. Site-packages locations:
+   - C:\Users\home\AppData\Local\Programs\Python\Python311
+   - C:\Users\home\AppData\Local\Programs\Python\Python311\Lib\site-packages
+
+2. MaterialX package:
+   - MaterialX installed at: C:\Users\home\AppData\Local\Programs\Python\Python311\Lib\site-packages\MaterialX\__init__.py
+   - MaterialX version: 1.39.5
+
+3. MaterialX-stubs directory:
+   - Found at: C:\Users\home\AppData\Local\Programs\Python\Python311\Lib\site-packages\MaterialX-stubs
+   - Contains 14 .pyi files
+   - py.typed marker present
+   - Sample stub files:
+      - __init__.pyi
+      - datatype.pyi
+      - main.pyi
+      - PyMaterialXCore.pyi
+      - PyMaterialXFormat.pyi
+   - Sample type signatures from stubs:
+      Document class methods:
+        - addAttributeDef(self, arg0: str) -> AttributeDef:
+        - addCollection(self, name: str = ...) -> Collection:
+        - addGeomInfo(self, name: str = ..., geom: str = ...) -> GeomInfo:
+        - addGeomPropDef(self, arg0: str, arg1: str) -> GeomPropDef:
+        - addImplementation(self, name: str = ...) -> Implementation:
+        - addLook(self, name: str = ...) -> Look:
+
+4. Mypy compatibility:
+   - Mypy is installed (version: unknown)
+   INFO: Programmatic stub discovery test in section 5 below
+
+5. Sample API type information:
+   - createDocument: Available (stub types in .pyi files)
+   - Element.getName: Available (stub types in .pyi files)
+   - Element.setName: Available (stub types in .pyi files)
+   - Document.addNodeGraph: Available (stub types in .pyi files)
+
+6. Type checking test:
+   Creating test file...
+   - Mypy type checking passed
+   - Mypy is using MaterialX-stubs
+      Example: ...a\Local\Programs\Python\Python311\Lib\site-packages\MaterialX-stubs\__init__.pyi
+
+======================================================================
+Summary:
+- MaterialX type stubs are properly installed and discoverable!
+- Location: C:\Users\home\AppData\Local\Programs\Python\Python311\Lib\site-packages\MaterialX-stubs
 ```

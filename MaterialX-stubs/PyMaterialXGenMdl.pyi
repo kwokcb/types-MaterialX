@@ -1,6 +1,7 @@
 import MaterialX.PyMaterialXGenShader
 
 class MdlShaderGenerator(MaterialX.PyMaterialXGenShader.ShaderGenerator):
+    """Shader generator for MDL (Material Definition Language)."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
