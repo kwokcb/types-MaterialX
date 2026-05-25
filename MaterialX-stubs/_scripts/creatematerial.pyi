@@ -14,7 +14,7 @@ class UdimFilePath(mx.FilePath):
     def getUdimNumbers(self): ...
     def getNameWithoutExtension(self): ...
 
-def listTextures(textureDir, texturePrefix: Incomplete | None = None):
+def listTextures(textureDir, texturePrefix=None):
     """
     Return a list of texture filenames matching known extensions.
     """

@@ -25,6 +25,7 @@ class ApplicationVariableHandler:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class ColorManagementSystem:
+    """Abstract base class for color management systems."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXGenShader.ColorManagementSystem) -> None"""
     def getName(self) -> str:
@@ -44,6 +45,7 @@ class ColorManagementSystem:
         """
 
 class ColorSpaceTransform:
+    """Structure that represents color space transform information."""
     sourceSpace: str
     targetSpace: str
     type: Incomplete
@@ -51,6 +53,7 @@ class ColorSpaceTransform:
         """__init__(self: MaterialX.PyMaterialXGenShader.ColorSpaceTransform, arg0: str, arg1: str, arg2: MaterialX_v1_39_5::TypeDesc) -> None"""
 
 class DefaultColorManagementSystem(ColorManagementSystem):
+    """Class for a default color management system."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -66,6 +69,9 @@ class DefaultColorManagementSystem(ColorManagementSystem):
         """
 
 class GenContext:
+    """A context class for shader generation.
+
+    Used for thread local storage of data needed during shader generation."""
     def __init__(self, arg0: ShaderGenerator) -> None:
         """__init__(self: MaterialX.PyMaterialXGenShader.GenContext, arg0: MaterialX.PyMaterialXGenShader.ShaderGenerator) -> None"""
     def getApplicationVariableHandler(self, *args, **kwargs):
@@ -120,6 +126,7 @@ class GenContext:
         """
 
 class GenOptions:
+    """Class holding options to configure shader generation."""
     addUpstreamDependencies: bool
     distributeLayerOverBsdfMix: bool
     elideConstantNodes: bool
@@ -145,6 +152,7 @@ class GenOptions:
         """__init__(self: MaterialX.PyMaterialXGenShader.GenOptions) -> None"""
 
 class GenUserData:
+    """Base class for custom user data needed during shader generation."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getSelf(self) -> GenUserData:
@@ -169,6 +177,13 @@ class HwShaderGenerator(ShaderGenerator):
         """unbindLightShaders(self: MaterialX.PyMaterialXGenShader.GenContext) -> None"""
 
 class HwSpecularEnvironmentMethod:
+    """Members:
+
+      SPECULAR_ENVIRONMENT_PREFILTER
+
+      SPECULAR_ENVIRONMENT_FIS
+
+      SPECULAR_ENVIRONMENT_NONE"""
     __members__: ClassVar[dict] = ...  # read-only
     SPECULAR_ENVIRONMENT_FIS: ClassVar[HwSpecularEnvironmentMethod] = ...
     SPECULAR_ENVIRONMENT_NONE: ClassVar[HwSpecularEnvironmentMethod] = ...
@@ -187,11 +202,21 @@ class HwSpecularEnvironmentMethod:
     def __ne__(self, other: object) -> bool:
         """__ne__(self: object, other: object, /) -> bool"""
     @property
-    def name(self): ...
+    def name(self) -> str:
+        """name(self: object, /) -> str
+
+        name(self: object, /) -> str
+        """
     @property
-    def value(self) -> int: ...
+    def value(self) -> int:
+        """(arg0: MaterialX.PyMaterialXGenShader.HwSpecularEnvironmentMethod) -> int"""
 
 class Shader:
+    """Class containing all data needed during shader generation.
+
+    After generation is completed it will contain the resulting source code emitted by shader generators.
+
+    The class contains a default implementation using a single shader stage. Derived shaders can override this, as well as overriding all methods that add code to the shader."""
     def __init__(self, arg0: str, arg1) -> None:
         """__init__(self: MaterialX.PyMaterialXGenShader.Shader, arg0: str, arg1: MaterialX_v1_39_5::ShaderGraph) -> None"""
     def getAttribute(self, arg0: str) -> MaterialX.PyMaterialXCore.Value:
@@ -252,6 +277,9 @@ class Shader:
         """
 
 class ShaderGenerator:
+    """Base class for shader generators All third-party shader generators should derive from this class.
+
+    Derived classes should use DECLARE_SHADER_GENERATOR / DEFINE_SHADER_GENERATOR in their declaration / definition, and register with the Registry class."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def generate(self, arg0: str, arg1: MaterialX.PyMaterialXCore.Element, arg2) -> Shader:
@@ -303,6 +331,11 @@ class ShaderGenerator:
         """
 
 class ShaderInterfaceType:
+    """Members:
+
+      SHADER_INTERFACE_COMPLETE
+
+      SHADER_INTERFACE_REDUCED"""
     __members__: ClassVar[dict] = ...  # read-only
     SHADER_INTERFACE_COMPLETE: ClassVar[ShaderInterfaceType] = ...
     SHADER_INTERFACE_REDUCED: ClassVar[ShaderInterfaceType] = ...
@@ -320,11 +353,17 @@ class ShaderInterfaceType:
     def __ne__(self, other: object) -> bool:
         """__ne__(self: object, other: object, /) -> bool"""
     @property
-    def name(self): ...
+    def name(self) -> str:
+        """name(self: object, /) -> str
+
+        name(self: object, /) -> str
+        """
     @property
-    def value(self) -> int: ...
+    def value(self) -> int:
+        """(arg0: MaterialX.PyMaterialXGenShader.ShaderInterfaceType) -> int"""
 
 class ShaderPort:
+    """An input or output port on a ShaderNode."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getColorSpace(self) -> str:
@@ -443,6 +482,7 @@ class ShaderPortPredicate:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class ShaderStage:
+    """A shader stage, containing the state and resulting source code for the stage."""
     def __init__(self, arg0: str, arg1) -> None:
         """__init__(self: MaterialX.PyMaterialXGenShader.ShaderStage, arg0: str, arg1: MaterialX_v1_39_5::Syntax) -> None"""
     def getConstantBlock(self) -> VariableBlock:
@@ -495,6 +535,7 @@ class ShaderStage:
         """
 
 class ShaderTranslator:
+    """A helper class for translating content between shading models."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -512,6 +553,9 @@ class ShaderTranslator:
         """
 
 class TypeDesc:
+    """A type descriptor for MaterialX data types.
+
+    All types need to have a type descriptor registered in order for shader generators to know about the type. It can be used for type comparisons as well as getting more information about the type. Type descriptors for all standard library data types are defined by default and can be accessed from the Type namespace, e.g. Type::FLOAT. Custom struct types defined through typedef elements in a data library are loaded in and registered by calling the ShaderGenerator::registerTypeDefs method. The TypeSystem class, see below, is used to manage all type descriptions. It can be used to query the registered types."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getBaseType(self) -> int:
@@ -573,6 +617,7 @@ class TypeDesc:
         """
 
 class UnitSystem:
+    """Base unit system support."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -608,6 +653,7 @@ class UnitSystem:
         """
 
 class UnitTransform:
+    """Structure that represents unit transform information."""
     sourceUnit: str
     targetUnit: str
     type: TypeDesc
@@ -616,6 +662,7 @@ class UnitTransform:
         """__init__(self: MaterialX.PyMaterialXGenShader.UnitTransform, arg0: str, arg1: str, arg2: MaterialX.PyMaterialXGenShader.TypeDesc, arg3: str) -> None"""
 
 class VariableBlock:
+    """A block of variables in a shader stage."""
     def __init__(self, arg0: str, arg1: str) -> None:
         """__init__(self: MaterialX.PyMaterialXGenShader.VariableBlock, arg0: str, arg1: str) -> None"""
     def empty(self) -> bool:

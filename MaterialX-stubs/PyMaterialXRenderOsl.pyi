@@ -7,6 +7,9 @@ import typing_extensions
 from typing import ClassVar, overload
 
 class OslRenderer(MaterialX.PyMaterialXRender.ShaderRenderer):
+    '''Helper class for rendering generated OSL code to produce images.
+
+    The main services provided are: Source code validation: Use of "oslc" to compile and test output results Introspection check: None at this time. Binding: None at this time. Render validation: Use of "testrender" to output rendered images. Assumes source compilation was success as it depends on the existence of corresponding .oso files.'''
     OSL_CLOSURE_COLOR_STRING: ClassVar[str] = ...
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""

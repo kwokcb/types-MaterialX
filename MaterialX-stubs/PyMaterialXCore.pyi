@@ -32,6 +32,7 @@ VOLUME_MATERIAL_NODE_STRING: str
 VOLUME_SHADER_TYPE_STRING: str
 
 class AttributeDef(TypedElement):
+    """An attribute definition element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -79,6 +80,7 @@ class AttributeDef(TypedElement):
         """
 
 class Backdrop(Element):
+    """A layout element used to contain, group and document nodes within a graph."""
     CATEGORY: ClassVar[str] = ...  # read-only
     CONTAINS_ATTRIBUTE: ClassVar[str] = ...  # read-only
     HEIGHT_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -142,6 +144,7 @@ class Backdrop(Element):
         """
 
 class Collection(Element):
+    """A collection element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -217,6 +220,7 @@ class Collection(Element):
         """
 
 class Color3(VectorBase):
+    """A three-component color value."""
     @overload
     def __init__(self) -> None:
         '''__init__(*args, **kwargs)
@@ -409,6 +413,7 @@ class Color3(VectorBase):
         """
 
 class Color4(VectorBase):
+    """A four-component color value."""
     @overload
     def __init__(self) -> None:
         '''__init__(*args, **kwargs)
@@ -591,11 +596,17 @@ class Color4(VectorBase):
         """
 
 class CommentElement(Element):
+    """An element representing a block of descriptive text within a document, which will be stored a comment when the document is written out.
+
+    The comment text may be accessed with the methods Element::setDocString and Element::getDocString."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class Document(GraphElement):
+    """A MaterialX document, which represents the top-level element in the MaterialX ownership hierarchy.
+
+    Use the factory function createDocument() to create a Document instance."""
     addMaterial: ClassVar[Callable] = ...
     getMaterials: ClassVar[Callable] = ...
     def __init__(self, *args, **kwargs) -> None:
@@ -1098,6 +1109,7 @@ class Document(GraphElement):
         """
 
 class Edge:
+    """An edge between two connected Elements, returned during graph traversal."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getConnectingElement(self) -> Element:
@@ -1122,6 +1134,9 @@ class Edge:
         """
 
 class Element:
+    """The base class for MaterialX elements.
+
+    An Element is a named object within a Document, which may possess any number of child elements and attributes."""
     COLOR_SPACE_ATTRIBUTE: ClassVar[str] = ...  # read-only
     DOC_ATTRIBUTE: ClassVar[str] = ...  # read-only
     FILE_PREFIX_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -1519,6 +1534,7 @@ class Element:
         """__ne__(self: MaterialX.PyMaterialXCore.Element, arg0: MaterialX.PyMaterialXCore.Element) -> bool"""
 
 class ElementEquivalenceOptions:
+    """A set of options for comparing the functional equivalence of elements."""
     attributeExclusionList: set[str]
     floatFormat: Incomplete
     floatPrecision: int
@@ -1537,11 +1553,13 @@ class ExceptionFoundCycle(Exception): ...
 class ExceptionOrphanedElement(Exception): ...
 
 class GenericElement(Element):
+    """A generic element subclass, for instantiating elements with unrecognized categories."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class GeomElement(Element):
+    """The base class for geometric elements, which support bindings to geometries and geometric collections."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getCollection(self, *args, **kwargs):
@@ -1586,6 +1604,7 @@ class GeomElement(Element):
         """
 
 class GeomInfo(GeomElement):
+    """A geometry info element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     addGeomAttr: ClassVar[Callable] = ...
     setGeomAttrValue: ClassVar[Callable] = ...
@@ -1651,11 +1670,15 @@ class GeomInfo(GeomElement):
         """
 
 class GeomProp(ValueElement):
+    """A geometric property element within a GeomInfo."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class GeomPropDef(TypedElement):
+    '''An element representing a declaration of geometric property data.
+
+    A GeomPropDef element contains a reference to a geometric node and a set of modifiers for that node. For example, a world-space normal can be declared as a reference to the "normal" geometric node with a space setting of "world", or a specific set of texture coordinates can be declared as a reference to the "texcoord" geometric node with an index setting of "1".'''
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -1769,6 +1792,7 @@ class GeomPropDef(TypedElement):
         """
 
 class GraphElement(InterfaceElement):
+    """The base class for graph elements such as NodeGraph and Document."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def addBackdrop(self, *args, **kwargs):
@@ -1864,6 +1888,7 @@ class GraphElement(InterfaceElement):
         """
 
 class GraphIterator:
+    """An iterator object representing the state of an upstream graph traversal."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getConnectingElement(self) -> Element:
@@ -1918,6 +1943,9 @@ class GraphIterator:
         """__next__(self: MaterialX.PyMaterialXCore.GraphIterator) -> MaterialX.PyMaterialXCore.Edge"""
 
 class Implementation(InterfaceElement):
+    """An implementation element within a Document.
+
+    An Implementation is used to associate external source code with a specific NodeDef, providing a definition for the node that may either be universal or restricted to a specific target."""
     CATEGORY: ClassVar[str] = ...  # read-only
     FILE_ATTRIBUTE: ClassVar[str] = ...  # read-only
     FUNCTION_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -1980,6 +2008,7 @@ class Implementation(InterfaceElement):
         """
 
 class InheritanceIterator:
+    """An iterator object representing the current state of an inheritance traversal."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def __iter__(self) -> InheritanceIterator:
@@ -1991,6 +2020,9 @@ class InheritanceIterator:
         """__next__(self: MaterialX.PyMaterialXCore.InheritanceIterator) -> MaterialX.PyMaterialXCore.Element"""
 
 class Input(PortElement):
+    """An input element within a Node or NodeDef.
+
+    An Input holds either a uniform value or a connection to a spatially-varying Output, either of which may be modified within the scope of a Material."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -2033,6 +2065,9 @@ class Input(PortElement):
         """
 
 class InterfaceElement(TypedElement):
+    """The base class for interface elements such as Node, NodeDef, and NodeGraph.
+
+    An InterfaceElement supports a set of Input and Output elements, with an API for setting their values."""
     NODE_DEF_ATTRIBUTE: ClassVar[str] = ...  # read-only
     addBindInput: ClassVar[Callable] = ...
     addBindParam: ClassVar[Callable] = ...
@@ -2297,6 +2332,7 @@ class InterfaceElement(TypedElement):
         """
 
 class LinearUnitConverter(UnitConverter):
+    """A converter class for linear units that require only a scalar multiplication."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @overload
@@ -2378,6 +2414,7 @@ class LinearUnitConverter(UnitConverter):
         """
 
 class Look(Element):
+    """A look element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -2539,6 +2576,7 @@ class Look(Element):
         """
 
 class LookGroup(Element):
+    """A look group element within a Document."""
     ACTIVE_ATTRIBUTE: ClassVar[str] = ...  # read-only
     CATEGORY: ClassVar[str] = ...  # read-only
     LOOKS_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -2566,6 +2604,7 @@ class LookGroup(Element):
         """
 
 class MaterialAssign(GeomElement):
+    """A material assignment element within a Look."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -2606,6 +2645,9 @@ class MaterialAssign(GeomElement):
         """
 
 class Matrix33(MatrixBase):
+    """A 3x3 matrix of floating-point values.
+
+    Vector transformation methods follow the row-vector convention, with matrix-vector multiplication computed as v' = vM."""
     IDENTITY: ClassVar[Matrix33] = ...  # read-only
     @overload
     def __init__(self) -> None:
@@ -2790,6 +2832,9 @@ class Matrix33(MatrixBase):
         """
 
 class Matrix44(MatrixBase):
+    """A 4x4 matrix of floating-point values.
+
+    Vector transformation methods follow the row-vector convention, with matrix-vector multiplication computed as v' = vM."""
     IDENTITY: ClassVar[Matrix44] = ...  # read-only
     @overload
     def __init__(self) -> None:
@@ -2992,20 +3037,26 @@ class Matrix44(MatrixBase):
         """
 
 class MatrixBase:
+    """The base class for square matrices of scalar values."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class Member(TypedElement):
+    """A member element within a TypeDef."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class NewlineElement(Element):
+    """An element representing a newline within a document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class Node(InterfaceElement):
+    """A node element within a NodeGraph or Document.
+
+    A Node represents an instance of a NodeDef within a graph, and its Input elements apply specific values and connections to that instance."""
     CATEGORY: ClassVar[str] = ...  # read-only
     addShaderRef: ClassVar[Callable] = ...
     getActiveShaderRefs: ClassVar[Callable] = ...
@@ -3081,6 +3132,9 @@ class Node(InterfaceElement):
         """
 
 class NodeDef(InterfaceElement):
+    """A node definition element within a Document.
+
+    A NodeDef provides the declaration of a node interface, which may then be instantiated as a Node."""
     ADJUSTMENT_NODE_GROUP: ClassVar[str] = ...  # read-only
     CATEGORY: ClassVar[str] = ...  # read-only
     CHANNEL_NODE_GROUP: ClassVar[str] = ...  # read-only
@@ -3144,6 +3198,7 @@ class NodeDef(InterfaceElement):
         """
 
 class NodeGraph(GraphElement):
+    """A node graph element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -3207,6 +3262,7 @@ class NodePredicate:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class Output(PortElement):
+    """A spatially-varying output element within a NodeGraph or NodeDef."""
     CATEGORY: ClassVar[str] = ...  # read-only
     DEFAULT_INPUT_ATTRIBUTE: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
@@ -3218,6 +3274,9 @@ class Output(PortElement):
         """
 
 class PortElement(ValueElement):
+    """The base class for port elements such as Input and Output.
+
+    Port elements support spatially-varying upstream connections to nodes."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getConnectedNode(self, *args, **kwargs):
@@ -3286,11 +3345,13 @@ class PortElement(ValueElement):
         """
 
 class Property(ValueElement):
+    """A property element within a PropertySet."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class PropertyAssign(ValueElement):
+    """A property assignment element within a Look."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -3351,6 +3412,7 @@ class PropertyAssign(ValueElement):
         """
 
 class PropertySet(Element):
+    """A property set element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     getPropertyValue: ClassVar[Callable] = ...
     setPropertyValue: ClassVar[Callable] = ...
@@ -3379,6 +3441,7 @@ class PropertySet(Element):
         """
 
 class PropertySetAssign(GeomElement):
+    """A property set assignment element within a Look."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -3409,6 +3472,13 @@ class PropertySetAssign(GeomElement):
         """
 
 class StringResolver:
+    """A helper object for applying string modifiers to data values in the context of a specific element and geometry.
+
+    A StringResolver may be constructed through the Element::createStringResolver method, which initializes it in the context of a specific element, geometry, and material.
+
+    Calling the StringResolver::resolve method applies all modifiers to a particular string value.
+
+    Methods such as StringResolver::setFilePrefix may be used to edit the stored string modifiers before calling StringResolver::resolve."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getFilePrefix(self) -> str:
@@ -3472,6 +3542,7 @@ class StringResolver:
         """
 
 class TargetDef(TypedElement):
+    """A definition of an implementation target."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -3484,11 +3555,15 @@ class TargetDef(TypedElement):
         """
 
 class Token(ValueElement):
+    """A token element representing a string value.
+
+    Token elements are used to define input and output values for string substitutions in image filenames."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class TreeIterator:
+    """An iterator object representing the state of a tree traversal."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def getElement(self) -> Element:
@@ -3523,6 +3598,7 @@ class TreeIterator:
         """__next__(self: MaterialX.PyMaterialXCore.TreeIterator) -> MaterialX.PyMaterialXCore.Element"""
 
 class TypeDef(Element):
+    """A type definition element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     CONTEXT_ATTRIBUTE: ClassVar[str] = ...  # read-only
     SEMANTIC_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -3586,6 +3662,7 @@ class TypeDef(Element):
         """
 
 class TypedElement(Element):
+    """The base class for typed elements."""
     TYPE_ATTRIBUTE: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -3803,11 +3880,15 @@ class TypedValue_vector4(Value):
         """getValueString(self: MaterialX.PyMaterialXCore.TypedValue_vector4) -> str"""
 
 class Unit(Element):
+    """A unit declaration within a UnitDef."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class UnitConverter:
+    """An abstract base class for unit converters.
+
+    Each unit converter instance is responsible for a single unit type."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @overload
@@ -3874,6 +3955,7 @@ class UnitConverter:
         """
 
 class UnitConverterRegistry:
+    """A registry for unit converters."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def addUnitConverter(self, arg0: UnitTypeDef, arg1: UnitConverter) -> bool:
@@ -3908,6 +3990,7 @@ class UnitConverterRegistry:
         """
 
 class UnitDef(Element):
+    """A unit definition element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     UNITTYPE_ATTRIBUTE: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
@@ -3950,6 +4033,7 @@ class UnitDef(Element):
         """
 
 class UnitTypeDef(Element):
+    """A unit type definition element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -3960,6 +4044,7 @@ class UnitTypeDef(Element):
         """
 
 class Value:
+    """A generic, discriminated value, whose type may be queried dynamically."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -3983,6 +4068,7 @@ class Value:
         """
 
 class ValueElement(TypedElement):
+    """The base class for elements that support typed values."""
     ENUM_ATTRIBUTE: ClassVar[str] = ...  # read-only
     ENUM_VALUES_ATTRIBUTE: ClassVar[str] = ...  # read-only
     IMPLEMENTATION_NAME_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -4103,11 +4189,13 @@ class ValueElement(TypedElement):
         """
 
 class Variant(InterfaceElement):
+    """A variant element within a VariantSet."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class VariantAssign(Element):
+    """A variant assignment element within a Look."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -4143,6 +4231,7 @@ class VariantAssign(Element):
         """
 
 class VariantSet(Element):
+    """A variant set element within a Document."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
@@ -4174,6 +4263,7 @@ class VariantSet(Element):
         """
 
 class Vector2(VectorBase):
+    """A vector of two floating-point values."""
     @overload
     def __init__(self) -> None:
         '''__init__(*args, **kwargs)
@@ -4361,6 +4451,7 @@ class Vector2(VectorBase):
         """
 
 class Vector3(VectorBase):
+    """A vector of three floating-point values."""
     @overload
     def __init__(self) -> None:
         '''__init__(*args, **kwargs)
@@ -4548,6 +4639,7 @@ class Vector3(VectorBase):
         """
 
 class Vector4(VectorBase):
+    """A vector of four floating-point values."""
     @overload
     def __init__(self) -> None:
         '''__init__(*args, **kwargs)
@@ -4730,10 +4822,14 @@ class Vector4(VectorBase):
         """
 
 class VectorBase:
+    """The base class for vectors of scalar values."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class Visibility(GeomElement):
+    """A visibility element within a Look.
+
+    A Visibility describes the visibility relationship between two geometries or geometric collections."""
     CATEGORY: ClassVar[str] = ...  # read-only
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""

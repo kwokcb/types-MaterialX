@@ -8,6 +8,7 @@ import typing_extensions
 from typing import ClassVar, overload
 
 class GLTextureHandler(MaterialX.PyMaterialXRender.ImageHandler):
+    """An OpenGL texture handler class."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def bindImage(self, arg0: MaterialX.PyMaterialXRender.Image, arg1: MaterialX.PyMaterialXRender.ImageSamplingProperties) -> bool:
@@ -37,6 +38,9 @@ class GLTextureHandler(MaterialX.PyMaterialXRender.ImageHandler):
         """
 
 class GlslProgram:
+    """A class representing an executable GLSL program.
+
+    There are two main interfaces which can be used. One which takes in a HwShader and one which allows for explicit setting of shader stage code."""
     UNDEFINED_OPENGL_PROGRAM_LOCATION: ClassVar[int] = ...
     UNDEFINED_OPENGL_RESOURCE_ID: ClassVar[int] = ...
     def __init__(self, *args, **kwargs) -> None:
@@ -187,6 +191,11 @@ class GlslProgram:
         """
 
 class GlslRenderer(MaterialX.PyMaterialXRender.ShaderRenderer):
+    """Helper class for rendering generated GLSL code to produce images.
+
+    There are two main interfaces which can be used. One which takes in a HwShader and one which allows for explicit setting of shader stage code.
+
+    The main services provided are: Validation: All shader stages are compiled and atteched to a GLSL shader program. Introspection: The compiled shader program is examined for uniforms and attributes. Binding: Uniforms and attributes which match the predefined variables generated the GLSL code generator will have values assigned to this. This includes matrices, attribute streams, and textures. Rendering: The program with bound inputs will be used to drawing geometry to an offscreen buffer. An interface is provided to save this offscreen buffer to disk using an externally defined image handler."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def captureImage(self, arg0: MaterialX.PyMaterialXRender.Image) -> MaterialX.PyMaterialXRender.Image:
@@ -248,6 +257,9 @@ class GlslRenderer(MaterialX.PyMaterialXRender.ShaderRenderer):
         """
 
 class Input:
+    """An input element within a Node or NodeDef.
+
+    An Input holds either a uniform value or a connection to a spatially-varying Output, either of which may be modified within the scope of a Material."""
     INVALID_OPENGL_TYPE: ClassVar[int] = ...
     gltype: int
     isConstant: bool
@@ -260,6 +272,9 @@ class Input:
         """__init__(self: MaterialX.PyMaterialXRenderGlsl.Input, arg0: typing.SupportsInt, arg1: typing.SupportsInt, arg2: typing.SupportsInt, arg3: str) -> None"""
 
 class TextureBaker(GlslRenderer):
+    """A helper class for baking procedural material content to textures.
+
+    TODO: Add support for graphs containing geometric nodes such as position and normal."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def bakeAllMaterials(self, arg0: MaterialX.PyMaterialXCore.Document, arg1: MaterialX.PyMaterialXFormat.FileSearchPath, arg2: MaterialX.PyMaterialXFormat.FilePath) -> None:

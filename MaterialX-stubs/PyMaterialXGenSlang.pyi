@@ -2,6 +2,9 @@ import MaterialX.PyMaterialXCore
 import MaterialX.PyMaterialXGenShader
 
 class SlangShaderGenerator(MaterialX.PyMaterialXGenShader.HwShaderGenerator):
+    """Base class for Slang code generation.
+
+    A generator for a specific Slang target should be derived from this class."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod

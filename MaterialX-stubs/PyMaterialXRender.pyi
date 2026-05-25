@@ -15,6 +15,19 @@ UINT16: BaseType
 UINT8: BaseType
 
 class BaseType:
+    """Members:
+
+      UINT8
+
+      INT8
+
+      UINT16
+
+      INT16
+
+      HALF
+
+      FLOAT"""
     __members__: ClassVar[dict] = ...  # read-only
     FLOAT: ClassVar[BaseType] = ...
     HALF: ClassVar[BaseType] = ...
@@ -36,11 +49,17 @@ class BaseType:
     def __ne__(self, other: object) -> bool:
         """__ne__(self: object, other: object, /) -> bool"""
     @property
-    def name(self): ...
+    def name(self) -> str:
+        """name(self: object, /) -> str
+
+        name(self: object, /) -> str
+        """
     @property
-    def value(self) -> int: ...
+    def value(self) -> int:
+        """(arg0: MaterialX.PyMaterialXRender.BaseType) -> int"""
 
 class Camera:
+    """A simple camera class, supporting transform matrices and arcball functionality for object-viewing applications."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -140,6 +159,7 @@ class Camera:
         """
 
 class CgltfLoader(GeometryLoader):
+    """Wrapper for loader to read in GLTF files using the Cgltf library."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.CgltfLoader) -> None"""
     @staticmethod
@@ -157,6 +177,9 @@ class CgltfLoader(GeometryLoader):
 class ExceptionRenderError(Exception): ...
 
 class GeometryHandler:
+    """Class which holds a set of geometry loaders.
+
+    Each loader is associated with a given set of file extensions."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.GeometryHandler) -> None"""
     def addLoader(self, arg0: GeometryLoader) -> None:
@@ -215,6 +238,9 @@ class GeometryHandler:
         """
 
 class GeometryLoader:
+    """Base class representing a geometry loader.
+
+    A loader can be associated with one or more file extensions."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.GeometryLoader) -> None"""
     def load(self, arg0: MaterialX.PyMaterialXFormat.FilePath, arg1: collections.abc.Sequence[Mesh], arg2: bool) -> bool:
@@ -240,6 +266,7 @@ class GeometryLoader:
         """
 
 class Image:
+    """Class representing an image in system memory."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def applyBoxBlur(self) -> Image:
@@ -376,10 +403,13 @@ class ImageBufferDeallocator:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class ImageHandler:
+    '''Base image handler class.
+
+    Keeps track of images which are loaded from disk via supplied ImageLoader. Derived classes are responsible for determining how to perform the logic for "binding" of these resources for a given target (such as a given shading language).'''
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     def acquireImage(self, filePath: MaterialX.PyMaterialXFormat.FilePath, defaultColor: MaterialX.PyMaterialXCore.Color4 = ...) -> Image:
-        """acquireImage(self: MaterialX.PyMaterialXRender.ImageHandler, filePath: MaterialX.PyMaterialXFormat.FilePath, defaultColor: MaterialX.PyMaterialXCore.Color4 = <MaterialX.PyMaterialXCore.Color4 object at 0x00000137C1953B70>) -> MaterialX.PyMaterialXRender.Image
+        """acquireImage(self: MaterialX.PyMaterialXRender.ImageHandler, filePath: MaterialX.PyMaterialXFormat.FilePath, defaultColor: MaterialX.PyMaterialXCore.Color4 = <MaterialX.PyMaterialXCore.Color4 object at 0x000001C8BEE753F0>) -> MaterialX.PyMaterialXRender.Image
 
         Acquire an image from the cache or file system.
 
@@ -480,6 +510,7 @@ class ImageHandler:
         """
 
 class ImageLoader:
+    """Abstract base class for file-system image loaders."""
     BMP_EXTENSION: ClassVar[str] = ...  # read-only
     EXR_EXTENSION: ClassVar[str] = ...  # read-only
     GIF_EXTENSION: ClassVar[str] = ...  # read-only
@@ -529,6 +560,7 @@ class ImageLoader:
         """
 
 class ImageSamplingProperties:
+    """Interface to describe sampling properties for images."""
     defaultColor: MaterialX.PyMaterialXCore.Color4
     filterType: Incomplete
     uaddressMode: Incomplete
@@ -537,6 +569,7 @@ class ImageSamplingProperties:
         """Initialize self.  See help(type(self)) for accurate signature."""
 
 class LightHandler:
+    """Utility light handler for creating and providing light data for shader binding."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.LightHandler) -> None"""
     def addLightSource(self, arg0: MaterialX.PyMaterialXCore.Node) -> None:
@@ -676,6 +709,7 @@ class LightHandler:
         """
 
 class Mesh:
+    """Container for mesh data."""
     def __init__(self, arg0: str) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.Mesh, arg0: str) -> None"""
     def addPartition(self, arg0: MeshPartition) -> None:
@@ -851,6 +885,9 @@ class Mesh:
         """
 
 class MeshPartition:
+    """Class that describes a sub-region of a mesh using vertex indexing.
+
+    Note that a face is considered to be a triangle."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.MeshPartition) -> None"""
     def addSourceName(self, arg0: str) -> None:
@@ -898,6 +935,7 @@ class MeshPartition:
         """
 
 class MeshStream:
+    """Class to represent a mesh data stream."""
     BITANGENT_ATTRIBUTE: ClassVar[str] = ...  # read-only
     COLOR_ATTRIBUTE: ClassVar[str] = ...  # read-only
     GEOMETRY_PROPERTY_ATTRIBUTE: ClassVar[str] = ...  # read-only
@@ -962,6 +1000,7 @@ class MeshStream:
         """
 
 class ShaderRenderer:
+    """Base class for renderers that generate shader code to produce images."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @overload
@@ -1049,6 +1088,7 @@ class ShaderRenderer:
         """
 
 class StbImageLoader(ImageLoader):
+    """Stb image file loader."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -1069,6 +1109,7 @@ class StbImageLoader(ImageLoader):
         """
 
 class TinyObjLoader(GeometryLoader):
+    """Wrapper for geometry loader to read in OBJ files using the TinyObj library."""
     def __init__(self) -> None:
         """__init__(self: MaterialX.PyMaterialXRender.TinyObjLoader) -> None"""
     @staticmethod

@@ -3,6 +3,7 @@ import MaterialX.PyMaterialXGenShader
 import typing
 
 class EsslShaderGenerator(GlslShaderGenerator):
+    """An ESSL (OpenGL ES Shading Language) shader generator."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -22,6 +23,7 @@ class EsslShaderGenerator(GlslShaderGenerator):
         """
 
 class GlslResourceBindingContext(MaterialX.PyMaterialXGenShader.HwResourceBindingContext):
+    """Class representing a resource binding for Glsl shader resources."""
     def __init__(self, arg0: typing.SupportsInt, arg1: typing.SupportsInt) -> None:
         """__init__(self: MaterialX.PyMaterialXGenGlsl.GlslResourceBindingContext, arg0: typing.SupportsInt, arg1: typing.SupportsInt) -> None"""
     @staticmethod
@@ -33,6 +35,9 @@ class GlslResourceBindingContext(MaterialX.PyMaterialXGenShader.HwResourceBindin
         """emitResourceBindings(self: MaterialX.PyMaterialXGenGlsl.GlslResourceBindingContext, arg0: MaterialX.PyMaterialXGenShader.GenContext, arg1: MaterialX.PyMaterialXGenShader.VariableBlock, arg2: MaterialX.PyMaterialXGenShader.ShaderStage) -> None"""
 
 class GlslShaderGenerator(MaterialX.PyMaterialXGenShader.HwShaderGenerator):
+    """Base class for GLSL (OpenGL Shading Language) code generation.
+
+    A generator for a specific GLSL target should be derived from this class."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -55,6 +60,7 @@ class GlslShaderGenerator(MaterialX.PyMaterialXGenShader.HwShaderGenerator):
         """
 
 class VkShaderGenerator(GlslShaderGenerator):
+    """A Vulkan GLSL shader generator."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
@@ -74,6 +80,7 @@ class VkShaderGenerator(GlslShaderGenerator):
         """
 
 class WgslShaderGenerator(GlslShaderGenerator):
+    """WGSL Flavor of Vulkan GLSL shader generator."""
     def __init__(self, *args, **kwargs) -> None:
         """Initialize self.  See help(type(self)) for accurate signature."""
     @staticmethod
