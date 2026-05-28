@@ -44,7 +44,7 @@ pip install --no-build-isolation .
 pip install .
 # Reload VS Code: Ctrl+Shift+P → "Developer: Reload Window"
 ```
-<img src="documents/test_hover.png" width=100%>
+<img src="https://github.com/kwokcb/types-MaterialX/blob/main/documents/test_hover.png?raw=true" width=100%>
 
 **Requirements:** Python and Pylance extension
 
