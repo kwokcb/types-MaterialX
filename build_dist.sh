@@ -12,7 +12,7 @@ python -m build
 
 echo ""
 echo "3. Checking distributions with twine"
-python -m twine check dist/*
+twine check dist/*
 
 echo ""
 echo "4. Build distribution complete:"
