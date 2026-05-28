@@ -16,7 +16,15 @@ This package follows [PEP 561](https://peps.python.org/pep-0561/) for distributi
 
 ## Installation
 
-### Standard Installation
+### PyPi Installation
+
+The package built for release of MaterialX can be found on [PyPi](https://pypi.org/project/types-MaterialX/)
+
+```bash
+pip install types-MaterialX
+```
+
+### Local Installation Using PyPi MaterialX
 
 For MaterialX versions available on PyPI (1.39.5 and earlier):
 
@@ -24,7 +32,7 @@ For MaterialX versions available on PyPI (1.39.5 and earlier):
 pip install .
 ```
 
-### Installation with Local MaterialX (1.39.6+)
+### Local Installation Using Local MaterialX (1.39.6+)
 
 If you have a locally built MaterialX version (e.g., 1.39.6) that's not yet on PyPI:
 
